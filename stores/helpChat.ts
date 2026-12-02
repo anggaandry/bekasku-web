@@ -513,7 +513,7 @@ export const useHelpChatStore = defineStore('helpChat', () => {
     if (options.topic || options.referenceId || options.referenceTitle) {
       activeTopicContext.value = options
     }
-    if (options.initialMessage && !draftMessage.value.trim()) {
+    if (options.initialMessage) {
       draftMessage.value = sanitizeHelpText(options.initialMessage)
     }
 

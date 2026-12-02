@@ -3,13 +3,26 @@ import { Headphones, ChevronRight } from 'lucide-vue-next'
 import { BEKASKU_CENTER_MSG_ORDER_QUESTION } from '~/utils/constants'
 import { useHelpChatStore } from '~/stores/helpChat'
 
+const props = defineProps<{
+  invoiceNo?: string
+  statusText?: string
+  transactionId?: string
+}>()
+
 const helpChatStore = useHelpChatStore()
 
 function handleOpenSupport() {
+  const refTitle = props.invoiceNo?.trim() || (props.transactionId ? `Pesanan #${props.transactionId}` : 'Pertanyaan Pesanan')
+  const statusLabel = props.statusText?.trim() || 'Pesanan'
+  const templateMsg = props.invoiceNo?.trim()
+    ? `Halo Tim Bekasku Center, saya butuh bantuan terkait ${refTitle} (Status: ${statusLabel}):\n\nKendala yang saya alami:\n`
+    : BEKASKU_CENTER_MSG_ORDER_QUESTION
+
   helpChatStore.openHelpChat({
     topic: 'transaction',
-    referenceTitle: 'Pertanyaan Pesanan',
-    initialMessage: BEKASKU_CENTER_MSG_ORDER_QUESTION,
+    referenceId: props.transactionId || props.invoiceNo,
+    referenceTitle: refTitle,
+    initialMessage: templateMsg,
   })
 }
 </script>

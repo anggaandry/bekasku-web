@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { Camera, Image as ImageIcon, Plus, Send, Smile, X } from 'lucide-vue-next'
 import { HELP_QUICK_EXPRESSIONS, HELP_QUICK_REPLIES } from '~/utils/constants'
 import type { HelpCenterOpenOptions } from '~/types/help'
@@ -23,8 +23,27 @@ const emit = defineEmits<{
 const showAttachMenu = ref(false)
 const showQuickPhrasesMenu = ref(false)
 const photoInputRef = ref<HTMLInputElement | null>(null)
+const textareaRef = ref<HTMLTextAreaElement | null>(null)
 
 const canSend = computed(() => props.modelValue.trim().length > 0)
+
+function autoResizeTextarea() {
+  const el = textareaRef.value
+  if (!el) return
+  el.style.height = 'auto'
+  el.style.height = `${Math.min(el.scrollHeight, 128)}px`
+}
+
+onMounted(() => {
+  nextTick(autoResizeTextarea)
+})
+
+watch(
+  () => props.modelValue,
+  () => {
+    nextTick(autoResizeTextarea)
+  },
+)
 
 function onInput(ev: Event) {
   const target = ev.target as HTMLTextAreaElement
@@ -32,6 +51,7 @@ function onInput(ev: Event) {
   if (target.value !== cleaned) {
     target.value = cleaned
   }
+  autoResizeTextarea()
   emit('update:modelValue', cleaned)
   emit('typing')
 }
@@ -113,7 +133,7 @@ function onPhotoSelected(ev: Event) {
       class="flex items-center gap-2 pt-1.5"
       :class="props.compact ? 'px-3 pb-2.5' : 'px-3.5 pb-3'"
     >
-      <div class="flex-1 rounded-full border border-border bg-white focus-within:border-primary px-2 md:px-3 py-0.5 md:py-1.5 flex items-center gap-1 md:gap-2 transition-colors relative">
+      <div class="flex-1 rounded-2xl border border-border bg-white focus-within:border-primary px-2 md:px-3 py-1 md:py-1.5 flex items-end gap-1 md:gap-2 transition-colors relative">
         <!-- Left Smile / Instant Help Messages -->
         <div
           class="relative shrink-0 flex items-center"
@@ -159,15 +179,16 @@ function onPhotoSelected(ev: Event) {
           </div>
         </div>
 
-        <!-- Textarea -->
+        <!-- Textarea (Auto-expanding untuk 2+ baris) -->
         <textarea
           id="help-chat-message-input"
+          ref="textareaRef"
           name="message"
           :value="props.modelValue"
           rows="1"
           aria-label="Ketik pesan bantuan"
           placeholder="Ketik pesan kamu..."
-          class="flex-1 bg-transparent font-outfit text-sm text-text placeholder:text-text-muted outline-hidden resize-none max-h-20 leading-snug"
+          class="flex-1 bg-transparent font-outfit text-sm text-text placeholder:text-text-muted outline-hidden resize-none max-h-32 overflow-y-auto leading-snug py-1"
           @input="onInput"
           @keydown="onKeydown"
         />

@@ -7,8 +7,20 @@ import {
   CheckCircle2,
   ShoppingBag,
   AlertCircle,
+  Headphones,
 } from 'lucide-vue-next'
 import type { MyCatalogCounts } from '~/types/catalog'
+import { useHelpChatStore } from '~/stores/helpChat'
+
+const helpChatStore = useHelpChatStore()
+
+function openPostHelpCenter() {
+  helpChatStore.openHelpChat({
+    topic: 'post',
+    referenceTitle: 'Katalog Iklan Saya',
+    initialMessage: 'Halo Tim Bekasku Center, saya butuh bantuan terkait iklan produk saya di Katalog Iklan Saya.\n\nKendala / Pertanyaan:\n',
+  })
+}
 
 const props = defineProps<{
   counts: MyCatalogCounts
@@ -58,6 +70,15 @@ const emit = defineEmits<{
           <TrendingUp class="w-4 h-4 text-primary" aria-hidden="true" />
           <span>Riwayat Sundul</span>
         </NuxtLink>
+
+        <button
+          type="button"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-white hover:bg-primary/5 border border-primary/30 text-primary font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+          @click="openPostHelpCenter"
+        >
+          <Headphones class="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>Bantuan Iklan (BekasKu Center)</span>
+        </button>
       </div>
     </div>
 

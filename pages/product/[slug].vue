@@ -524,11 +524,22 @@ async function handleSubmitReport(reason: string) {
 function handleBekaskuCenter() {
   const helpChatStore = useHelpChatStore()
   const title = product.value?.title || 'Iklan Saya'
+  const p = product.value as any
+  let statusStr = 'Aktif'
+  if (p?.on_decline) statusStr = 'Ditolak Moderasi'
+  else if (p?.on_expired) statusStr = 'Kadaluarsa'
+  else if (p?.on_verify) statusStr = 'Sedang Ditinjau'
+  else if (p?.on_sale) statusStr = 'Terjual'
+
+  const initialMessage = p?.on_decline
+    ? `Halo Tim Bekasku Center, iklan saya ditolak oleh moderasi:\n• Produk: ${title}\n• ID Produk: ${productId.value}\n• Alasan Penolakan: "${p?.decline_reason || 'Ketentuan tidak sesuai'}"\n\nKendala / Pertanyaan:\n`
+    : `Halo Tim Bekasku Center, saya butuh bantuan terkait iklan produk saya:\n• Produk: ${title}\n• ID Produk: ${productId.value}\n• Status: ${statusStr}\n\nKendala / Pertanyaan:\n`
+
   helpChatStore.openHelpChat({
     topic: 'post',
     referenceId: productId.value,
     referenceTitle: title,
-    initialMessage: `Halo BekasKu Center, saya butuh bantuan terkait iklan produk saya "${title}".`,
+    initialMessage,
   })
 }
 

@@ -180,6 +180,21 @@
           <span>Pilih sebagai alamat utama</span>
         </button>
       </div>
+
+      <!-- Bantuan Alamat (BekasKu Center - sesuai Mobile V3) -->
+      <button
+        type="button"
+        class="w-full p-3.5 rounded-xl bg-surface-2 hover:bg-primary/5 border border-border flex items-center justify-between gap-3 cursor-pointer transition-colors text-left"
+        @click="handleOpenAddressHelp"
+      >
+        <div class="flex items-center gap-2.5 min-w-0">
+          <Headphones class="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+          <span class="text-xs font-medium text-primary">
+            Kendala tambah atau atur alamat? Hubungi BekasKu Center
+          </span>
+        </div>
+        <ChevronRight class="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+      </button>
     </div>
 
     <!-- Modal Form Tambah / Ubah Alamat (Desktop Kiri-Kanan) -->
@@ -195,11 +210,12 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
-import { Plus, MapPin, Search, X, Loader2 } from 'lucide-vue-next'
+import { Plus, MapPin, Search, X, Loader2, Headphones, ChevronRight } from 'lucide-vue-next'
 import type { UserAddress } from '~/types/address'
 import { useAddress } from '~/composables/useAddress'
 import { useAuthStore } from '~/stores/auth'
 import { useAuthModal } from '~/composables/useAuthModal'
+import { useHelpChatStore } from '~/stores/helpChat'
 import { useNotification } from '~/composables/useNotification'
 import AddressFormModal from '~/components/account/AddressFormModal.vue'
 import AppGuestPromptCard from '~/components/shared/AppGuestPromptCard.vue'
@@ -219,6 +235,20 @@ const {
 } = useAddress()
 
 const { showNotification } = useNotification()
+const helpChatStore = useHelpChatStore()
+
+function handleOpenAddressHelp() {
+  const target = addressList.value.find((a: any) => a.is_primary) || addressList.value[0]
+  const addrText = target ? (target.address || '-') : '-'
+  const districtText = target ? ([target.subdistrict, target.city].filter(Boolean).join(', ') || '-') : '-'
+  const coordsText = target && target.lat && target.lon ? `${target.lat}, ${target.lon}` : '-'
+  helpChatStore.openHelpChat({
+    topic: 'address',
+    referenceId: target ? String((target as any)._id || (target as any).id || 'address') : 'address',
+    referenceTitle: 'Bantuan Alamat Pengiriman',
+    initialMessage: `Halo Tim Bekasku Center, saya butuh bantuan terkait alamat pengiriman:\n• Alamat: ${addrText}\n• Kecamatan/Kota: ${districtText}\n• Koordinat: ${coordsText}\n\nKendala yang saya alami:\n`,
+  })
+}
 
 function handleOpenLoginModal() {
   authModal.openLogin({

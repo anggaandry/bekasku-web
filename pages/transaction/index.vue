@@ -758,7 +758,11 @@ async function handleComplainCompleted() {
               />
 
               <!-- 7. Support Bar (BekasKu Center) -->
-              <TransactionSupportBar />
+              <TransactionSupportBar
+                :invoice-no="detail.invoice_no"
+                :status-text="detail.step_label || detail.status_text"
+                :transaction-id="detail._id || detail.id"
+              />
             </template>
 
             <div v-else class="py-12 text-center text-text-muted text-xs">
@@ -996,7 +1000,11 @@ async function handleComplainCompleted() {
               />
 
               <!-- 7. Support Bar (BekasKu Center) -->
-              <TransactionSupportBar />
+              <TransactionSupportBar
+                :invoice-no="detail.invoice_no"
+                :status-text="detail.step_label || detail.status_text"
+                :transaction-id="detail._id || detail.id"
+              />
             </div>
 
             <!-- Sticky Bottom Action Bar at the Bottom of Detail Panel -->
