@@ -1,13 +1,14 @@
 <template>
-  <div class="flex flex-col h-full justify-between">
+  <div class="w-full flex flex-col h-full justify-between">
     <!-- Video & Live Cards Container (4 Visible Cards side by side) -->
     <div
       v-if="feedVideos.length > 0 || loading"
-      class="flex flex-col flex-1 justify-between"
+      key="live-feed-active"
+      class="w-full flex flex-col flex-1 justify-between"
     >
       <div
         ref="feedContainerRef"
-        class="grid grid-cols-4 gap-1.5 sm:gap-2 flex-1 overflow-x-auto no-scrollbar scroll-smooth"
+        class="w-full grid grid-cols-4 gap-1.5 sm:gap-2 flex-1 overflow-x-auto no-scrollbar scroll-smooth"
       >
         <!-- Shimmer Loading Skeletons matching Mobile V3 -->
         <template v-if="loading">
@@ -227,7 +228,7 @@
       </div>
 
       <!-- Bottom Controls: Arrows on Bottom-Left, Lihat Semua Video on Bottom-Right -->
-      <div class="flex items-center justify-between pt-2 pb-0.5 px-0.5">
+      <div class="w-full flex items-center justify-between pt-2 pb-0.5 px-0.5">
         <!-- Bottom-Left: Panah Geser Video (Kiri & Kanan) -->
         <div class="flex items-center gap-1.5">
           <button
@@ -267,7 +268,8 @@
     <!-- Empty State Illustration Card -->
     <div
       v-else
-      class="bg-white rounded-2xl border border-gray-100/90 p-5 flex flex-col items-center justify-center text-center shadow-2xs h-full min-h-[220px]"
+      key="live-feed-empty"
+      class="w-full bg-white rounded-2xl border border-gray-100/90 p-5 flex flex-col items-center justify-center text-center shadow-2xs h-full min-h-[220px]"
     >
       <div class="w-40 sm:w-48 h-24 sm:h-28 mb-2 flex items-center justify-center">
         <img
