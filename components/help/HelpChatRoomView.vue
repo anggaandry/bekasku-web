@@ -79,13 +79,18 @@ watch(
 )
 
 watch(
-  () => helpChatStore.messages.length,
-  (newLen, oldLen) => {
-    if (newLen > 0 && oldLen === 0) {
+  () => {
+    const msgs = helpChatStore.messages
+    const last = msgs[msgs.length - 1]
+    return `${msgs.length}:${last?.id || ''}:${last?.time || ''}`
+  },
+  (newKey, oldKey) => {
+    if (!oldKey || oldKey.startsWith('0:')) {
       scrollToBottom(false)
       setTimeout(() => scrollToBottom(false), 120)
-    } else if (newLen > oldLen && helpChatStore.page <= 2) {
+    } else if (newKey !== oldKey && helpChatStore.page <= 2) {
       scrollToBottom(true)
+      setTimeout(() => scrollToBottom(true), 120)
     }
   },
 )
