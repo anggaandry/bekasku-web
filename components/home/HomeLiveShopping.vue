@@ -1,11 +1,12 @@
 <template>
   <div class="w-full flex flex-col h-full justify-between">
-    <!-- Video & Live Cards Container (4 Visible Cards side by side) -->
-    <div
-      v-if="feedVideos.length > 0 || loading"
-      key="live-feed-active"
-      class="w-full flex flex-col flex-1 justify-between"
-    >
+    <ClientOnly>
+      <!-- Video & Live Cards Container (4 Visible Cards side by side) -->
+      <div
+        v-if="feedVideos.length > 0 || loading"
+        key="live-feed-active"
+        class="w-full flex flex-col flex-1 justify-between"
+      >
       <div
         ref="feedContainerRef"
         class="w-full grid grid-cols-4 gap-1.5 sm:gap-2 flex-1 overflow-x-auto no-scrollbar scroll-smooth"
@@ -265,8 +266,8 @@
       </div>
     </div>
 
-    <!-- Empty State Illustration Card -->
-    <div
+    <!-- Empty State Illustration Card (tag <aside> agar tidak pernah bentrok node hydration dengan <div>) -->
+    <aside
       v-else
       key="live-feed-empty"
       class="w-full bg-white rounded-2xl border border-gray-100/90 p-5 flex flex-col items-center justify-center text-center shadow-2xs h-full min-h-[220px]"
@@ -284,7 +285,18 @@
       <p class="text-xs text-gray-500 max-w-xs mt-1 leading-relaxed">
         {{ t('Saat ini belum ada penjual yang sedang live shopping atau posting video baru. Tetap pantau ya!') }}
       </p>
-    </div>
+    </aside>
+
+      <template #fallback>
+        <div class="w-full grid grid-cols-4 gap-1.5 sm:gap-2 flex-1">
+          <div
+            v-for="n in 4"
+            :key="`live-ssr-skel-${n}`"
+            class="aspect-[9/13.5] sm:aspect-[9/13] rounded-2xl bg-gray-200 animate-shimmer border border-gray-100 shadow-2xs"
+          />
+        </div>
+      </template>
+    </ClientOnly>
 
     <!-- Interactive Video Player Modal (Instagram-Style 2-Column on Desktop) -->
     <Teleport to="body">
