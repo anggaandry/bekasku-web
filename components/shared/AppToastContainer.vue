@@ -2,7 +2,7 @@
   <Teleport to="body">
     <div
       v-if="notifications.length > 0"
-      class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none p-2 sm:p-0 font-outfit"
+      class="fixed top-20 right-4 z-[9998] flex flex-col gap-2 max-w-sm w-full pointer-events-none p-2 sm:p-0 font-outfit"
     >
       <TransitionGroup name="toast">
         <div

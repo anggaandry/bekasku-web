@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
+import { useHelpChatStore } from '~/stores/helpChat'
 import {
   API_NOTIFICATION_LIST,
   API_MYREVIEW_LIST,
@@ -237,7 +238,16 @@ export const useNotificationStore = defineStore('notification', () => {
     lastRealtimeSig = sig
     lastRealtimeTs = now
 
-    if (title || body) {
+    const isHelpCenterNotif =
+      title.toLowerCase().includes('chat bantuan') ||
+      body.startsWith('Bekasku.id:') ||
+      String(payload.link || '').includes('/help/chat')
+    const isViewingHelpCenter = import.meta.client && (
+      window.location.pathname.startsWith('/help/chat') ||
+      useHelpChatStore().isFloatingOpen
+    )
+
+    if ((title || body) && !(isHelpCenterNotif && isViewingHelpCenter)) {
       showNotification({
         type: 'info',
         message: title && body ? `${title} — ${body}` : title || body,
