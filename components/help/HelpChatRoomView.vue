@@ -95,6 +95,16 @@ watch(
   },
 )
 
+watch(
+  () => helpChatStore.isAdminTyping,
+  (typing) => {
+    if (typing && helpChatStore.page <= 2) {
+      scrollToBottom(true)
+      setTimeout(() => scrollToBottom(true), 120)
+    }
+  },
+)
+
 function onScrollMessages(ev: Event) {
   const el = ev.target as HTMLElement
   if (!el) return
