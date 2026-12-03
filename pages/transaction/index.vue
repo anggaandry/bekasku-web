@@ -760,7 +760,7 @@ async function handleComplainCompleted() {
               <!-- 7. Support Bar (BekasKu Center) -->
               <TransactionSupportBar
                 :invoice-no="detail.invoice_no"
-                :status-text="detail.step_label || detail.status_text"
+                :status-text="typeof detail.status === 'object' ? (detail.status?.name || detail.status?.code) : String(detail.status || '')"
                 :transaction-id="detail._id || detail.id"
               />
             </template>
@@ -1002,7 +1002,7 @@ async function handleComplainCompleted() {
               <!-- 7. Support Bar (BekasKu Center) -->
               <TransactionSupportBar
                 :invoice-no="detail.invoice_no"
-                :status-text="detail.step_label || detail.status_text"
+                :status-text="typeof detail.status === 'object' ? (detail.status?.name || detail.status?.code) : String(detail.status || '')"
                 :transaction-id="detail._id || detail.id"
               />
             </div>
