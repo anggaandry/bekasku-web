@@ -388,7 +388,7 @@ import SellerTabBar from '~/components/seller/SellerTabBar.vue'
 import SellerReviewCard from '~/components/seller/SellerReviewCard.vue'
 import { useSellerProfile } from '~/composables/useSellerProfile'
 import { sanitizeMediaUrl } from '~/utils/media'
-import { productPath } from '~/utils/slug'
+import { extractObjectId, productPath } from '~/utils/slug'
 
 import { toSafeString } from '~/utils/inputGuard'
 
@@ -398,7 +398,8 @@ const authStore = useAuthStore()
 const cartStore = useCartStore()
 const chatStore = useChatStore()
 
-const sellerId = toSafeString(route.params.id, 50)
+const rawSellerParam = toSafeString(route.params.id, 140)
+const sellerId = extractObjectId(rawSellerParam) || rawSellerParam
 
 // Domain Composable
 const {

@@ -22,8 +22,21 @@ export function productPath(product: { id?: string; _id?: string; title?: string
   return slug ? `/product/${slug}-${id}` : `/product/${id}`
 }
 
-/** Extracts the trailing 24-hex product id from a route param like "kaos-hitam-6a86...". */
-export function extractProductId(param?: string | null): string {
+/** Extracts the trailing 24-hex ObjectId from a route param like "kaos-hitam-6a86...". */
+export function extractObjectId(param?: string | null): string {
   const match = String(param || '').trim().match(OBJECT_ID_REGEX)
   return match ? match[0] : ''
+}
+
+/** Extracts the trailing 24-hex product id from a route param like "kaos-hitam-6a86...". */
+export function extractProductId(param?: string | null): string {
+  return extractObjectId(param)
+}
+
+/** Builds the SEO seller profile path: /seller/{name-slug}-{id}. */
+export function sellerPath(seller: { id?: string; _id?: string; name?: string; username?: string } | null | undefined): string {
+  const id = seller?.id || seller?._id || ''
+  if (!id) return '/'
+  const slug = slugify(seller?.username || seller?.name)
+  return slug ? `/seller/${slug}-${id}` : `/seller/${id}`
 }
